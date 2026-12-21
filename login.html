@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Staff Login — Platinum Utility Group 811 Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body { font-family: system-ui, sans-serif; background: #0f172a; color: #e2e8f0; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; }
+        .box { background: #1e293b; padding: 40px; border-radius: 16px; width: 380px; box-shadow: 0 10px 40px rgba(0,0,0,0.4); text-align: center; }
+        .brand-text { font-size: 28px; font-weight: 700; color: #e2e8f0; letter-spacing: 1px; margin: 0; }
+        .brand-text span { color: #38bdf8; }
+        .subtitle { color: #94a3b8; margin: 8px 0 24px 0; font-size: 15px; }
+        input { width: 100%; padding: 12px; margin: 8px 0; border-radius: 8px; border: none; background: #334155; color: white; font-size: 16px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background: #0ea5e9; color: white; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; margin-top: 10px; }
+        button:hover { background: #0284c7; }
+        .error { color: #f87171; text-align: center; }
+        .demo { font-size: 12px; color: #64748b; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <p class="brand-text">PLATINUM <span>UTILITY GROUP</span></p>
+        <p class="subtitle">811 Ticket Portal — Staff Login</p>
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <p class="error">{{ messages[0] }}</p>
+          {% endif %}
+        {% endwith %}
+        <form method="post">
+            <input name="username" placeholder="Username" required autofocus>
+            <input name="password" type="password" placeholder="Password" required>
+            <button type="submit">Log In</button>
+        </form>
+        <p class="demo">
+            Demo: admin / admin123<br>office / office123<br>field / field123
+        </p>
+    </div>
+</body>
+</html>

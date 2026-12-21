@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Platinum Utility Group — 811 Ticket Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 1100px; margin: 30px auto; padding: 0 20px; background: #0f172a; color: #e2e8f0; }
+        header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .brand-text { font-size: 22px; font-weight: 700; color: #e2e8f0; margin: 0; letter-spacing: 0.5px; }
+        .brand-text span { color: #38bdf8; }
+        .tag { color: #94a3b8; font-size: 13px; margin-top: 2px; }
+        .user { color: #94a3b8; }
+        form.add { background: #1e293b; padding: 20px; border-radius: 12px; margin-bottom: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
+        input { padding: 10px 14px; border-radius: 8px; border: none; background: #334155; color: white; font-size: 15px; }
+        button, .btn { padding: 10px 16px; border-radius: 8px; border: none; background: #0ea5e9; color: white; cursor: pointer; text-decoration: none; display: inline-block; font-size: 15px; }
+        button:hover, .btn:hover { background: #0284c7; }
+        table { width: 100%; border-collapse: collapse; background: #1e293b; border-radius: 12px; overflow: hidden; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #334155; }
+        th { background: #0ea5e9; color: white; }
+        .pending { color: #fbbf24; font-weight: 600; }
+        .clear { color: #4ade80; font-weight: 600; }
+        .error { color: #f87171; }
+        a { color: #38bdf8; text-decoration: none; margin-right: 10px; }
+        .flash { background: #1e3a8a; padding: 10px 16px; border-radius: 8px; margin-bottom: 15px; }
+        .note { margin-top: 30px; color: #94a3b8; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <header>
+        <div>
+            <p class="brand-text">PLATINUM <span>UTILITY GROUP</span></p>
+            <div class="tag">811 Ticket Portal</div>
+        </div>
+        <div class="user">Logged in as <strong>{{ user }}</strong> · <a href="/logout">Logout</a></div>
+    </header>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for msg in messages %}
+          <div class="flash">{{ msg }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form class="add" method="post" action="/add">
+        <input name="number" placeholder="Ticket number" required>
+        <input name="note" placeholder="Job name / note" style="flex:1;">
+        <button type="submit">Add Ticket</button>
+    </form>
+
+    <p>
+        <a href="/check-all" class="btn">Check All Tickets Now</a>
+        <a href="/email-report" class="btn">Email Report Now</a>
+    </p>
+
+    <table>
+        <tr>
+            <th>Ticket</th>
+            <th>Note</th>
+            <th>Added By</th>
+            <th>Last Checked</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+        {% for t in tickets %}
+        <tr>
+            <td><strong>{{ t[1] }}</strong></td>
+            <td>{{ t[2] or '—' }}</td>
+            <td>{{ t[3] or '—' }}</td>
+            <td>{{ t[4] or 'Never' }}</td>
+            <td class="{% if 'Pending' in (t[5] or '') %}pending{% elif 'Clear' in (t[5] or '') or 'Responded' in (t[5] or '') %}clear{% elif 'Error' in (t[5] or '') %}error{% endif %}">
+                {{ t[5] or '—' }}
+            </td>
+            <td>
+                <a href="/check/{{ t[0] }}">Check</a>
+                <a href="/details/{{ t[0] }}">Details</a>
+                <a href="/delete/{{ t[0] }}" onclick="return confirm('Remove this ticket?')">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+        {% if not tickets %}
+        <tr><td colspan="6" style="text-align:center; color:#94a3b8; padding:30px;">No tickets yet. Add one above.</td></tr>
+        {% endif %}
+    </table>
+
+    <div class="note">
+        <p><strong>Platinum Utility Group — Staff Portal</strong></p>
+        <p>All staff share the same list of tickets. Add the Dig LOGiX / NC811 ticket numbers you own, check status, and email a report.</p>
+    </div>
+</body>
+</html>
